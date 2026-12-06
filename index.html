@@ -1,74 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-9">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AllmeansCapital</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            color: #263238;
-            background: #f5f7fa;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Means Capital | Micro Financing for Business </title>
+<meta name="description" content="All Means Capital provides financing solutions for small and medium-sized businesses across the United States — working capital, equipment financing, lines of credit and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1f2e;
+    --ink-soft:#43566a;
+    --navy:#0d2b45;
+    --gold:#c8963e;
+    --gold-soft:#f4ead8;
+    --bg:#fbfaf7;
+    --line:#e4e0d8;
+    --white:#ffffff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;color:var(--navy)}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 
-        header {
-            background: #172b4d;
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:1.35rem;font-weight:600;color:var(--navy)}
+.logo-img{height:100px;width:auto;display:block}  
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-size:1rem;font-weight:600}
+  .nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+  .nav-links a{text-decoration:none;font-size:.95rem;color:var(--ink-soft);font-weight:500}
+  .nav-links a:hover{color:var(--navy)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--navy);color:var(--white)!important}
+  .btn-primary:hover{background:#163d60}
+  .btn-ghost{border:1.5px solid var(--navy);color:var(--navy)}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy);cursor:pointer}
 
-        header h1 {
-            font-size: 38px;
-        }
+  /* Hero */
+  .hero{padding:96px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:18px}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:1.15rem;color:var(--ink-soft);max-width:540px;margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-card{background:var(--navy);color:var(--white);border-radius:22px;padding:38px;position:relative;overflow:hidden}
+  .hero-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(200,150,62,.18)}
+  .hero-card h3{color:var(--white);font-size:1.35rem;margin-bottom:22px}
+  .hero-card ul{list-style:none;display:grid;gap:16px;position:relative;z-index:1}
+  .hero-card li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;color:#d7e1ea}
+  .tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:.75rem;font-weight:700;margin-top:2px}
 
-        section {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-            text-align: center;
-        }
+  /* Sections */
+  section{padding:88px 0}
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:14px}
+  .section-head p{color:var(--ink-soft);font-size:1.08rem}
+  .alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-        .button {
-            display: inline-block;
-            background: #007bff;
-            color: white;
-            padding: 14px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+  /* Solutions */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:box-shadow .2s,transform .2s}
+  .alt .card{background:var(--bg)}
+  .card:hover{box-shadow:0 14px 34px rgba(13,43,69,.08);transform:translateY(-3px)}
+  .icon{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;margin-bottom:18px}
+  .icon svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.2rem;margin-bottom:10px}
+  .card p{color:var(--ink-soft);font-size:.97rem}
 
-        footer {
-            background: #172b4d;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-    </style>
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding-top:58px}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;top:0;left:0;font-family:Fraunces,serif;font-size:2.4rem;font-weight:600;color:var(--gold)}
+  .step h3{font-size:1.15rem;margin-bottom:8px}
+  .step p{color:var(--ink-soft);font-size:.96rem}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .about-grid p{color:var(--ink-soft);margin-bottom:18px}
+  .values{display:grid;gap:18px}
+  .value{border-left:3px solid var(--gold);padding:4px 0 4px 20px}
+  .value h3{font-size:1.1rem;margin-bottom:4px}
+  .value p{margin:0;font-size:.96rem}
+
+  /* Who we serve */
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:.95rem;font-weight:500;color:var(--navy)}
+
+  /* CTA / Contact */
+  .contact{background:var(--navy);color:var(--white);border-radius:24px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .contact h2{color:var(--white);font-size:clamp(1.9rem,3.5vw,2.5rem);margin-bottom:14px}
+  .contact p{color:#c9d6e2}
+  .contact-list{list-style:none;display:grid;gap:18px}
+  .contact-list li{display:flex;flex-direction:column;gap:2px}
+  .contact-list span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .contact-list a,.contact-list div{color:var(--white);text-decoration:none;font-size:1.05rem}
+  .contact .btn{background:var(--gold);color:var(--navy);margin-top:28px}
+
+  /* Footer */
+  footer{padding:48px 0 36px;border-top:1px solid var(--line);margin-top:88px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .foot small{color:var(--ink-soft)}
+  .disclaimer{font-size:.8rem;color:#7a8794;max-width:900px;line-height:1.55}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .contact{padding:44px 30px}
+  }
+  @media (max-width:720px){
+    .menu-toggle{display:block}
+    .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 20px}
+    .nav-links.open{display:flex}
+    .nav-links li{width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+    .nav-links li:last-child{border:0;padding-top:16px}
+    .cards,.steps{grid-template-columns:1fr}
+    .hero{padding:64px 0}
+    section{padding:64px 0}
+  }
+</style>
 </head>
 <body>
 
 <header>
-    <h1> Welcome to ALLMeans Capital ( This site is under construction )</h1>
-    <p> You have a Dream ? We will get you there !!! .</p>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img src="logo.png" alt="All Means Capital" class="logo-img">All Means Capital</a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="btn btn-primary">Get Started</a></li>
+    </ul>
+  </div>
 </header>
 
-<section>
-    <h2>About Us</h2>
-    <p>We help organisations achieve their goals through our services and expertise.</p>
+<main id="top">
 
-    <h2>Our Services</h2>
-    <p>Professional Finance | Funding | Business Solutions</p>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Financing for U.S. small &amp; mid-sized businesses</span>
+        <h1>Capital that works as hard as <em>you do.</em></h1>
+        <p>All Means Capital helps small and medium-sized businesses across the United States access the financing they need to grow, stabilize cash flow and reach their financial goals.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Talk to Our Team</a>
+          <a href="#solutions" class="btn btn-ghost">Explore Solutions</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Why businesses work with us</h3>
+        <ul>
+          <li><span class="tick">✓</span>Financing options matched to your business, not a one-size-fits-all product</li>
+          <li><span class="tick">✓</span>A straightforward application and a dedicated point of contact</li>
+          <li><span class="tick">✓</span>Clear terms explained upfront, with no surprises</li>
+          <li><span class="tick">✓</span>Support beyond funding to help you plan for what's next</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-    <h2>Contact Us</h2>
-    <p>Email: wecare@allmeanscapital.com</p>
-    <a class="button" href="mailto:wecare@allmeanscapital.com">Get in Touch</a>
-</section>
+  <!-- Solutions -->
+  <section id="solutions" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our Solutions</span>
+        <h2>Financing built around your business</h2>
+        <p>Whether you're covering a seasonal gap, buying equipment or expanding to a new location, we'll help you find the right structure.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Working Capital</h3>
+          <p>Funding to cover payroll, inventory and day-to-day operating costs so you can keep momentum.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <h3>Term Loans</h3>
+          <p>Fixed-amount financing with a set repayment schedule for planned investments and expansion.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+          <h3>Business Lines of Credit</h3>
+          <p>Flexible access to funds when you need them. Draw, repay and draw again.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <h3>Equipment Financing</h3>
+          <p>Acquire the machinery, vehicles or technology your business runs on, and spread the cost over time.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Invoice Financing</h3>
+          <p>Turn outstanding invoices into working capital instead of waiting 30, 60 or 90 days to get paid.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
+          <h3>Growth &amp; Expansion</h3>
+          <p>Capital for new locations, hiring, acquisitions or entering new markets, structured for your growth plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>From conversation to capital</h2>
+        <p>A simple, transparent process designed around busy business owners.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Tell us your goals</h3><p>Share what you need the funding for and a few basics about your business.</p></div>
+        <div class="step"><h3>Submit documents</h3><p>Provide standard financials, such as bank statements and business information, through a secure process.</p></div>
+        <div class="step"><h3>Review your options</h3><p>We walk you through the options available, with terms and costs explained clearly.</p></div>
+        <div class="step"><h3>Get funded</h3><p>Once you choose an option and it's approved, funds are disbursed and you can put them to work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="alt">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About Us</span>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:22px">Backing the businesses that build communities</h2>
+        <p>Small and medium-sized businesses are the backbone of the American economy, but getting the right financing at the right time is often harder than it should be.</p>
+        <p>All Means Capital was founded to change that. We work closely with business owners to understand their goals and connect them with financing that fits how their business actually operates.</p>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Transparency</h3><p>Every cost and term is explained in plain language before you commit.</p></div>
+        <div class="value"><h3>Partnership</h3><p>We're invested in your long-term success, not just a single transaction.</p></div>
+        <div class="value"><h3>Responsiveness</h3><p>Business moves fast. We keep you informed at every step.</p></div>
+        <div class="value"><h3>Responsibility</h3><p>We recommend financing your business can comfortably support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we serve -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who We Serve</span>
+        <h2>Businesses across industries</h2>
+      </div>
+      <div class="chips">
+        <span class="chip">Retail &amp; E-commerce</span>
+        <span class="chip">Restaurants &amp; Hospitality</span>
+        <span class="chip">Construction &amp; Trades</span>
+        <span class="chip">Healthcare Practices</span>
+        <span class="chip">Manufacturing</span>
+        <span class="chip">Transportation &amp; Logistics</span>
+        <span class="chip">Professional Services</span>
+        <span class="chip">Wholesale &amp; Distribution</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Ready to take the next step?</h2>
+          <p>Tell us about your business and what you're looking to achieve. A member of our team will get back to you to discuss your options, with no obligation.</p>
+          <a class="btn" href="mailto:info@allmeanscapital.com?subject=Financing%20Inquiry">Mail Us Now </a>
+        </div>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:wecare@allmeanscapital.com">wecare@allmeanscapital.com</a></li>
+
+<li><span>WhatsApp</span><a href="https://wa.me/917400153953?text=Hello%20All%20Means%20Capital%2C%20I%27d%20like%20to%20know%20more%20about%20financing." target="_blank">Chat with us on WhatsApp</a></li>        
+  
+	<li><span>Phone</span><a href="tel:+91 7400 153 953">+91 7400 153 953</a></li>
+          <li><span>Office</span><div>12936 Grande Pines Blvd, Plainfield, IL 60585</div></li>
+          <li><span>Hours</span><div>Monday – Friday, 9:00 AM – 6:00 PM ET</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-    <p>Copyright © 2026 ALLMeans Capital. All Rights Reserved.</p>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="logo"><img src="logo.png" alt="All Means Capital" class="logo-img">All Means Capital</a>
+      <small>&copy; <span id="yr"></span> All Means Capital. All rights reserved.</small>
+    </div>
+    <p class="disclaimer">All financing is subject to credit review, underwriting and approval. Terms, rates and availability vary by product, business profile and state. This website is for informational purposes only and does not constitute an offer or commitment to lend. [Add your company's legal entity name, state licensing information and any required disclosures here.]</p>
+  </div>
 </footer>
 
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+</script>
 </body>
 </html>
